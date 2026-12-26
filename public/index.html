@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>织影 · AI教学视频导演</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <button class="brand" id="brandHome" type="button" aria-label="回到首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-copy">
+            <strong>织影</strong>
+            <small>AI TEACHING VIDEO DIRECTOR</small>
+          </span>
+        </button>
+
+        <button class="new-project-btn" id="newProjectBtn" type="button">
+          <span class="plus" aria-hidden="true">＋</span>
+          <span>新建影片项目</span>
+        </button>
+
+        <div class="sidebar-label">
+          <span>我的影片</span>
+          <span id="projectCount">0</span>
+        </div>
+        <nav class="project-list" id="projectList" aria-label="项目列表"></nav>
+
+        <div class="sidebar-foot">
+          <div class="engine-pills">
+            <span class="engine-pill" id="hfPill"><i class="status-dot"></i><span>HyperFrames</span><b id="hfVersion">…</b></span>
+            <span class="engine-pill" id="ttsPill"><i class="status-dot"></i><span>Qwen TTS</span><b id="ttsShort">…</b></span>
+          </div>
+          <button class="ghost-btn wide" id="settingsBtn" type="button">
+            <span class="settings-glyph" aria-hidden="true">⚙</span>
+            <span>模型与引擎设置</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <section class="landing" id="landing">
+          <div class="landing-glow"></div>
+          <div class="landing-inner">
+            <div class="landing-kicker"><span></span> COURSEWARE IN. UNDERSTANDING OUT.</div>
+            <h1>把一份课件，<br />讲成一节<span>会动会教的微课。</span></h1>
+            <p class="landing-lead">上传 PPTX、PDF、DOCX 或图片素材。教学智能体先识别知识点，再用动态图解、步骤推演、对比辨析等不同图形把抽象概念讲清楚；你随时对话磨课，最后逐镜配音、渲染成片。</p>
+            <div class="landing-actions">
+              <button class="primary-btn large" id="heroNewProjectBtn" type="button"><span>＋</span> 开始第一部影片</button>
+              <button class="outline-btn large" id="heroSettingsBtn" type="button">配置导演模型</button>
+            </div>
+            <ol class="flow-rail">
+              <li><span>01</span><div><strong>课件解析</strong><small>逐页文字 · 提取插图 · 知识点</small></div></li>
+              <li><span>02</span><div><strong>动态分镜</strong><small>8 种讲解图形 · 7 种视觉风格</small></div></li>
+              <li><span>03</span><div><strong>对话磨课</strong><small>换风格 · 换动效 · 加例题</small></div></li>
+              <li><span>04</span><div><strong>真声成片</strong><small>Qwen TTS → HyperFrames → MP4</small></div></li>
+            </ol>
+            <div class="landing-footnote"><span class="live-dot"></span><span id="landingEngineNote">正在检查渲染引擎…</span></div>
+          </div>
+        </section>
+        <section class="workbench" id="workbench" hidden aria-live="polite"></section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="newProjectDialog">
+      <form method="dialog" id="newProjectForm">
+        <div class="modal-head">
+          <div><span class="modal-kicker">NEW FILM</span><h2>新建影片项目</h2></div>
+          <button class="icon-btn" type="button" data-close-dialog="newProjectDialog" aria-label="关闭">✕</button>
+        </div>
+        <div class="modal-body">
+          <label class="field"><span>项目名称 <em>必填</em></span><input id="newTitle" name="title" maxlength="80" placeholder="例如：冬日茶叙" autocomplete="off" required /></label>
+          <label class="field"><span>教学需求 <small>可选，之后还可以随时修改</small></span><textarea id="newBrief" name="brief" rows="4" maxlength="8000" placeholder="例如：面向高一学生讲解“函数的极限”。学生容易把它理解成“代入求值”，请用生活例子和图像帮助他们理解“无限趋近”的过程，约 45 秒。"></textarea></label>
+          <div class="two-fields">
+            <label class="field"><span>画幅</span><select id="newRatio" name="aspectRatio"><option value="16:9">横屏 16:9 · 1920×1080</option><option value="9:16">竖屏 9:16 · 1080×1920</option><option value="1:1">方形 1:1 · 1080×1080</option></select></label>
+            <label class="field"><span>配音音色</span><input id="newVoice" name="voice" maxlength="80" placeholder="longanhuan_v3.1" /></label>
+          </div>
+          <label class="field"><span>视觉风格 <small>也可以在进入项目后选择</small></span><select id="newStyle" name="stylePreset"><option value="auto">自动匹配学科气质</option><option value="chalk">黑板板书 · 推导与圈注</option><option value="blueprint">科技蓝图 · 工程网格</option><option value="editorial">杂志编辑 · 纸感留白</option><option value="notebook">手账笔记 · 荧光笔与便签</option><option value="papercraft">纸艺拼贴 · 彩纸手工感</option><option value="neonlab">未来实验室 · 荧光科技</option><option value="campus">校园波普 · 明亮撞色</option></select></label>
+          <p class="form-note">创建后上传课件或教学素材，点击「生成教学分镜」。每个镜头会按知识点自动选择合适的动态讲解图形；若未配置规划模型，将使用离线教学演示导演完成全流程演示。</p>
+        </div>
+        <div class="modal-foot"><button class="ghost-btn" type="button" data-close-dialog="newProjectDialog">取消</button><button class="primary-btn" type="submit" id="createProjectSubmit">创建并进入导演台 <span>→</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="settingsDialog">
+      <form method="dialog" id="settingsForm">
+        <div class="modal-head">
+          <div><span class="modal-kicker">MODELS & ENGINES</span><h2>模型与引擎设置</h2></div>
+          <button class="icon-btn" type="button" data-close-dialog="settingsDialog" aria-label="关闭">✕</button>
+        </div>
+        <div class="modal-body">
+          <section class="settings-section">
+            <div class="settings-title"><div><h3>教学分镜规划模型</h3><p>任意 OpenAI 兼容的 Chat Completions 服务；开启视觉后模型还能读懂课件插图。Key 只保存在本机 <code>.data/settings.json</code>，不会返回给浏览器。</p></div><span class="connection-tag" id="llmStatusTag">未配置</span></div>
+            <label class="field"><span>API Base URL</span><input id="llmBaseUrl" name="baseUrl" placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false" /></label>
+            <div class="two-fields">
+              <label class="field"><span>模型名</span><input id="llmModel" name="model" placeholder="deepseek-chat / qwen-plus / qwen-vl-plus" autocomplete="off" spellcheck="false" /></label>
+              <label class="field"><span>API Key <small id="llmKeyHint">未保存</small></span><input id="llmApiKey" name="apiKey" type="password" placeholder="sk-…" autocomplete="new-password" /></label>
+            </div>
+            <div class="setting-row"><label class="check-label"><input type="checkbox" id="llmVision" name="vision" /><span>模型支持图片输入（视觉模型）</span></label><label class="check-label subtle"><input type="checkbox" id="llmClearKey" name="clearApiKey" /><span>清除已保存的 Key</span></label></div>
+            <p class="form-note">未配置或清除 Key 后，将自动使用<strong>离线教学演示导演</strong>：按课件文字和简报用规则生成可迭代分镜，仍会完整调用 HyperFrames Skill、Qwen TTS 与本地渲染。配置真正的大模型后，它会在 HyperFrames Skill 与教学法提示下识别知识点、设计动态讲解图形，质量与灵活性更高。</p>
+          </section>
+          <section class="settings-section compact">
+            <div class="settings-title"><div><h3>配音与渲染引擎</h3><p>由服务端本地配置提供，密钥不会显示在界面中。</p></div></div>
+            <div class="engine-grid">
+              <div><small>语音合成</small><strong id="settingsTtsModel">—</strong><span id="settingsTtsVoice">—</span></div>
+              <div><small>影片渲染</small><strong id="settingsHfCli">—</strong><span>HyperFrames Skill Launcher</span></div>
+            </div>
+          </section>
+        </div>
+        <div class="modal-foot"><button class="ghost-btn" type="button" data-close-dialog="settingsDialog">取消</button><button class="primary-btn" type="submit" id="saveSettingsBtn">保存设置</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

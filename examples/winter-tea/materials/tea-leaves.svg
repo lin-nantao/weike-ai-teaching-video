@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1b15"/><stop offset=".52" stop-color="#1d3b2c"/><stop offset="1" stop-color="#506e3e"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d8ed9b" stop-opacity=".62"/><stop offset=".55" stop-color="#7fbd68" stop-opacity=".22"/><stop offset="1" stop-color="#7fbd68" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5e896"/><stop offset=".48" stop-color="#7cac54"/><stop offset="1" stop-color="#264c2b"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8d887"/><stop offset=".5" stop-color="#4f8a4f"/><stop offset="1" stop-color="#173321"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34433d"/><stop offset="1" stop-color="#0d1412"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <circle cx="1110" cy="355" r="570" fill="url(#light)"/>
+  <ellipse cx="1080" cy="975" rx="560" ry="88" fill="#08110d" opacity=".72"/>
+  <path d="M488 545 H1532 Q1464 935 1050 966 Q644 944 488 545Z" fill="url(#bowl)"/>
+  <ellipse cx="1010" cy="546" rx="522" ry="116" fill="#5e7569"/>
+  <ellipse cx="1010" cy="558" rx="465" ry="86" fill="#17231d"/>
+  <g>
+    <path d="M742 618 Q918 357 1272 394 Q1264 688 922 769 Q812 745 742 618Z" fill="url(#leafA)"/>
+    <path d="M742 618 Q902 527 1126 455" fill="none" stroke="#e0efb2" stroke-width="8" opacity=".5" stroke-linecap="round"/>
+    <path d="M888 622 Q905 513 950 463 M956 581 Q1030 512 1104 470 M968 651 Q1068 614 1148 518 M1008 681 Q1100 673 1192 612" fill="none" stroke="#e7f3bb" stroke-width="4" opacity=".36" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M850 695 Q986 535 1320 594 Q1206 818 933 821 Q865 773 850 695Z" fill="url(#leafB)"/>
+    <path d="M858 704 Q1048 700 1220 642" fill="none" stroke="#d2e6a2" stroke-width="7" opacity=".42" stroke-linecap="round"/>
+    <path d="M996 720 Q1040 636 1094 600 M1074 716 Q1120 654 1192 625 M990 756 Q1078 778 1142 764" fill="none" stroke="#d2e6a2" stroke-width="4" opacity=".28" stroke-linecap="round"/>
+  </g>
+  <g fill="#e6f4c5" opacity=".5">
+    <circle cx="1058" cy="462" r="7"/><circle cx="1318" cy="472" r="5"/><circle cx="892" cy="690" r="6"/><circle cx="720" cy="365" r="4"/><circle cx="1380" cy="274" r="5"/>
+  </g>
+  <g fill="none" stroke="#e1efba" opacity=".28" stroke-width="3">
+    <path d="M570 190 Q690 104 822 180"/><path d="M650 256 Q760 183 892 250"/><path d="M1250 130 Q1330 86 1436 145"/>
+  </g>
+</svg>

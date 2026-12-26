@@ -1,0 +1,10 @@
+# Local secrets and dependencies
+.env
+.env.local
+.tmp/
+vendor/
+__pycache__/
+*.pyc
+.venv/
+.data/
+output/

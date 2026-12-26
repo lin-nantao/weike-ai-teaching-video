@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c130d"/><stop offset=".55" stop-color="#3b2414"/><stop offset="1" stop-color="#8a4b22"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd890" stop-opacity=".95"/><stop offset=".45" stop-color="#f29e4c" stop-opacity=".48"/><stop offset="1" stop-color="#c7612b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#422817"/><stop offset="1" stop-color="#1a0e08"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/><stop offset=".42" stop-color="#e8d5b5"/><stop offset="1" stop-color="#93765a"/>
+    </linearGradient>
+    <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98a32"/><stop offset="1" stop-color="#743914"/>
+    </linearGradient>
+    <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff4da" stop-opacity=".7"/><stop offset="1" stop-color="#fff4da" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <circle cx="1150" cy="270" r="520" fill="url(#sun)"/>
+  <circle cx="1150" cy="270" r="166" fill="#ffd58a" opacity=".14"/>
+  <path d="M0 830 Q380 760 760 842 T1600 790 V1200 H0Z" fill="url(#table)"/>
+  <ellipse cx="1070" cy="929" rx="375" ry="62" fill="#100805" opacity=".62"/>
+  <path d="M1268 598 C1485 575 1498 790 1282 788" fill="none" stroke="#e1c9a5" stroke-width="52" stroke-linecap="round"/>
+  <path d="M1268 598 C1462 590 1466 774 1282 788" fill="none" stroke="#96785a" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+  <path d="M802 538 H1322 Q1302 800 1128 872 H1008 Q834 806 802 538Z" fill="url(#cup)"/>
+  <path d="M802 538 H1322 Q1318 586 1310 626 H814 Q806 580 802 538Z" fill="#fff8e8" opacity=".34"/>
+  <path d="M1008 872 H1128 Q1186 864 1230 836 L1192 915 Q1110 951 1018 925Z" fill="#8f7356" opacity=".7"/>
+  <ellipse cx="1062" cy="538" rx="260" ry="55" fill="#f4e2c5"/>
+  <ellipse cx="1062" cy="544" rx="222" ry="38" fill="url(#tea)"/>
+  <ellipse cx="1008" cy="532" rx="92" ry="12" fill="#ffe2a8" opacity=".34"/>
+  <g fill="none" stroke="url(#steam)" stroke-width="22" stroke-linecap="round">
+    <path d="M956 500 C912 407 1012 367 965 270 C930 198 990 140 1000 96"/>
+    <path d="M1070 500 C1028 428 1140 354 1082 270 C1045 215 1125 168 1114 103"/>
+    <path d="M1174 498 C1146 430 1232 382 1182 308 C1148 257 1232 208 1214 147" opacity=".66"/>
+  </g>
+  <g fill="#99b66e" opacity=".92">
+    <path d="M470 931 Q527 831 650 854 Q608 956 470 931Z"/>
+    <path d="M586 942 Q627 835 728 830 Q704 932 586 942Z" fill="#b8cc82"/>
+    <path d="M345 936 Q360 862 451 834 Q454 917 345 936Z" fill="#708f50"/>
+  </g>
+  <g fill="#f7d9a0" opacity=".35">
+    <circle cx="250" cy="220" r="4"/><circle cx="420" cy="310" r="3"/><circle cx="520" cy="165" r="2.5"/>
+    <circle cx="1390" cy="360" r="3"/><circle cx="720" cy="240" r="2"/><circle cx="188" cy="470" r="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "name": "weike-video-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "素材驱动的 HyperFrames 视频导演智能体：分镜创作、对话迭代、TTS 配音与本地渲染。",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
